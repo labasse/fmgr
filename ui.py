@@ -1,8 +1,10 @@
-class UserInterface:
-    def error(msg: str) -> None:
+from typing import Protocol
+
+class UserInterface(Protocol):
+    def error(self, msg: str) -> None:
         pass
 
 
 class ConsoleUI(UserInterface):
-    def error(msg: str) -> None:
+    def error(self, msg: str) -> None:
         print(msg)

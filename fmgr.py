@@ -5,17 +5,17 @@ from futils import FileSelector, FileExplorer, FileSystem, FileManager
 
 
 class StdFileSystem(FileSystem):
-    def copy(src: str, dest: str) -> None:
+    def copy(self, src: str, dest: str) -> None:
         """Copy a file from src to dest"""
         if os.path.exists(src):
             shutil.copy2(src, dest)
 
-    def move(src: str, dest: str) -> None:
+    def move(self, src: str, dest: str) -> None:
         """Move a file from src to dest"""
         if os.path.exists(src):
             shutil.move(src, dest)
 
-    def delete(path: str) -> None:
+    def delete(self, path: str) -> None:
         """Delete a file"""
         if os.path.isfile(path):
             os.remove(path)

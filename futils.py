@@ -1,25 +1,25 @@
 import os
-from typing import Callable
+from typing import Callable, Protocol
 from ui import UserInterface
 
-class FileListProvider:
-    def subset(indices: list[int]) -> list[str]:
+class FileListProvider(Protocol):
+    def subset(self, indices: list[int]) -> list[str]:
         pass
 
 
-class FileSelection:
-    def get_and_reset() -> list[str]:
+class FileSelection(Protocol):
+    def get_and_reset(self) -> list[str]:
         pass
 
 
-class FileSystem:
-    def copy(src: str, dest: str) -> None:
+class FileSystem(Protocol):
+    def copy(self, src: str, dest: str) -> None:
         pass
 
-    def move(src: str, dest: str) -> None:
+    def move(self, src: str, dest: str) -> None:
         pass
 
-    def delete(path: str) -> None:
+    def delete(self, path: str) -> None:
         pass
 
 
